@@ -170,13 +170,15 @@ function renderRadarChart() {
     const container = document.querySelector('#discipline-radar');
     if (!container) return;
 
-    const profile = getProfile();
+    const session = JSON.parse(sessionStorage.getItem('study-quest-session') || localStorage.getItem('study-quest-session') || 'null');
+    const userId = session && session.email ? session.email.trim().toLowerCase() : 'guest';
+    const pvpElo = Math.max(0, Number(localStorage.getItem(`study-quest-pvp:elo:${userId}`)) || 1000);
     const axes = [
         { label: 'Português', value: getCampaignProgress('portugues') },
         { label: 'Matemática', value: getCampaignProgress('matematica') },
         { label: 'História', value: getCampaignProgress('historia') },
         { label: 'Inglês', value: getCampaignProgress('ingles') },
-        { label: 'Rank', value: Math.min(100, Math.round((profile.xp / (xpPerLevel * 10)) * 100)) }
+        { label: 'Rank', value: Math.min(100, Math.round((pvpElo / 2100) * 100)) }
     ];
     const svgNamespace = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNamespace, 'svg');

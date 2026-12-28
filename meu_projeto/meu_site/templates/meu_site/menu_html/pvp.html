@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Quest | PvP</title>
+    <script src="{% static 'meu_site/js/menu_js/definicoes.js' %}"></script>
+    <script src="{% static 'meu_site/js/menu_js/missoes.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'meu_site/css/principal.css' %}">
+    <link rel="stylesheet" href="{% static 'meu_site/css/pvp.css' %}">
+</head>
+<body>
+    {% csrf_token %}
+    <div class="app">
+        <div class="shell">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">S</div>
+                    <h2>Study Quest</h2>
+                </div>
+
+                <nav class="nav">
+                    <a href="dashboard.html" class="nav-item"><span class="nav-icon">⌂</span> Dashboard</a>
+                    <a href="missoes.html" class="nav-item"><span class="nav-icon">🎯</span> Missões</a>
+                    <a href="jornada.html" class="nav-item"><span class="nav-icon">📚</span> Jornada</a>
+                    <a href="testes.html" class="nav-item"><span class="nav-icon">✓</span> Testes</a>
+                    <a href="pvp.html" class="nav-item active"><span class="nav-icon">⚔</span> PvP</a>
+                    <a href="ranking.html" class="nav-item"><span class="nav-icon">🏆</span> Ranking</a>
+                    <a href="loja.html" class="nav-item"><span class="nav-icon">🛍️</span> Loja</a>
+                    <a href="avatar.html" class="nav-item"><span class="nav-icon">◉</span> Meu avatar</a>
+                    <a href="definicoes.html" class="nav-item"><span class="nav-icon">⚙</span> Definições</a>
+                </nav>
+
+                <div class="side-card">
+                    <div class="mini">Elo PvP</div>
+                    <strong id="sidebar-elo">1000</strong>
+                    <span id="sidebar-rank">Bronze</span>
+                </div>
+            </aside>
+
+            <main class="content">
+                <header class="topbar">
+                    <div class="title-block">
+                        <h1>PvP Competitivo</h1>
+                        <p>Escolha uma disciplina e enfrente outro jogador em 10 rondas.</p>
+                    </div>
+                    <div class="pvp-elo-summary">
+                        <span id="header-rank">Bronze</span>
+                        <strong id="header-elo">1000 Elo</strong>
+                    </div>
+                </header>
+
+                <section id="pvp-selection" class="pvp-selection">
+                    <div class="panel pvp-panel">
+                        <div class="panel-header">
+                            <div>
+                                <span class="eyebrow">Matchmaking</span>
+                                <h2>Escolha a disciplina</h2>
+                            </div>
+                            <span class="tag">2 jogadores</span>
+                        </div>
+                        <div id="discipline-grid" class="discipline-grid"></div>
+                        <p class="pvp-help">A partida começa quando outro jogador da mesma disciplina entra na fila.</p>
+                    </div>
+
+                    <aside class="panel pvp-ranks">
+                        <h3>Ranks competitivos</h3>
+                        <ul>
+                            <li><span class="rank-dot bronze"></span><strong>Bronze</strong><small>0 – 1199 Elo</small></li>
+                            <li><span class="rank-dot silver"></span><strong>Prata</strong><small>1200 – 1499 Elo</small></li>
+                            <li><span class="rank-dot gold"></span><strong>Ouro</strong><small>1500 – 1799 Elo</small></li>
+                            <li><span class="rank-dot platinum"></span><strong>Platina</strong><small>1800 – 2099 Elo</small></li>
+                            <li><span class="rank-dot diamond"></span><strong>Diamante</strong><small>2100+ Elo</small></li>
+                        </ul>
+                    </aside>
+                </section>
+
+                <section id="pvp-matchmaking" class="pvp-matchmaking" hidden>
+                    <div class="panel matchmaking-card">
+                        <div class="matchmaking-pulse" aria-hidden="true"></div>
+                        <span class="eyebrow">Procurando adversário</span>
+                        <h2 id="matchmaking-discipline">Disciplina</h2>
+                        <p id="matchmaking-status">A procurar jogador próximo do seu Elo...</p>
+                        <div class="matchmaking-time"><strong id="matchmaking-time">0s</strong><span id="matchmaking-range">Tolerância ±150 Elo</span></div>
+                        <button id="cancel-matchmaking" class="ghost-btn" type="button">Cancelar busca</button>
+                    </div>
+                </section>
+
+                <section id="pvp-game" class="pvp-game" hidden>
+                    <div class="pvp-scoreboard">
+                        <div class="player-score">
+                            <span>Você</span>
+                            <strong id="player-score">1</strong>
+                            <small id="player-elo">1000 Elo</small>
+                        </div>
+                        <div class="round-counter">
+                            <span>Ronda</span>
+                            <strong id="round-number">1 / 10</strong>
+                        </div>
+                        <div class="player-score opponent">
+                            <span id="opponent-name">Adversário</span>
+                            <strong id="opponent-score">1</strong>
+                            <small id="opponent-elo">1000 Elo</small>
+                        </div>
+                    </div>
+
+                    <div class="panel question-card">
+                        <div class="question-meta">
+                            <span id="question-discipline">Disciplina</span>
+                            <span id="first-answer-status">Responda primeiro</span>
+                        </div>
+                        <h2 id="question-text">Pergunta</h2>
+                        <div id="answer-options" class="answer-options"></div>
+                        <p id="round-status" class="round-status" aria-live="polite"></p>
+                    </div>
+                </section>
+
+                <section id="pvp-result" class="pvp-result" hidden>
+                    <div class="panel result-card">
+                        <span id="result-eyebrow" class="eyebrow">Partida concluída</span>
+                        <h2 id="result-title">Vitória!</h2>
+                        <p id="result-description"></p>
+                        <div class="result-scores">
+                            <div><span>Você</span><strong id="result-player-score">0</strong></div>
+                            <div><span>Adversário</span><strong id="result-opponent-score">0</strong></div>
+                        </div>
+                        <div class="elo-change">
+                            <span id="result-rank">Bronze</span>
+                            <strong id="result-elo">1000 Elo</strong>
+                            <small id="result-elo-change">+0 Elo</small>
+                        </div>
+                        <button id="play-again" class="primary-btn" type="button">Jogar novamente</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="{% static 'meu_site/js/menu_js/pvp.js' %}"></script>
+</body>
+</html>

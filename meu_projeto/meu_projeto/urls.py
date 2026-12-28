@@ -95,9 +95,21 @@ urlpatterns = [
         name='ranking',
     ),
     path(
+        'html/menu_html/pvp.html',
+        views.page,
+        {'template_name': 'meu_site/menu_html/pvp.html'},
+        name='pvp',
+    ),
+    path(
         'html/menu_html/testes.html',
         views.page,
         {'template_name': 'meu_site/menu_html/testes.html'},
         name='testes',
     ),
+    path('api/pvp/join', views.pvp_join, name='pvp_join'),
+    path('api/pvp/status', views.pvp_status, name='pvp_status'),
+    path('api/pvp/leave', views.pvp_leave, name='pvp_leave'),
+    path('api/pvp/match/<str:match_id>', views.pvp_match, name='pvp_match'),
+    path('api/pvp/match/<str:match_id>/answer', views.pvp_answer, name='pvp_answer'),
+    path('api/pvp/match/<str:match_id>/advance', views.pvp_advance, name='pvp_advance'),
 ]
